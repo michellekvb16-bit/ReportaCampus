@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 2 · scrAsistente (chat con Remi) -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReportaCampus.Pages.AsistentePage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Padding="16,16,16,12" RowSpacing="8">
+
+        <!-- Encabezado: volver + Remi -->
+        <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12">
+            <Border Style="{StaticResource BotonCircular}" WidthRequest="36" HeightRequest="36">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVolverTapped" />
+                </Border.GestureRecognizers>
+                <Image Source="ic_volver.png" WidthRequest="18" HeightRequest="18" />
+            </Border>
+            <Border Grid.Column="1" WidthRequest="38" HeightRequest="38" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource VerdeAzulado}">
+                <Image Source="ic_llave.png" WidthRequest="18" HeightRequest="18" />
+            </Border>
+            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                <Label Text="Remi" FontFamily="{StaticResource FuenteTitulo}" FontSize="15" />
+                <Label Text="Asistente de mantenimiento" Style="{StaticResource TextoSecundario}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Burbujas: CollectionView + DataTemplateSelector (definido en App.xaml) -->
+        <CollectionView x:Name="ListaMensajes" Grid.Row="1"
+                        ItemTemplate="{StaticResource SelectorMensajes}"
+                        ItemsUpdatingScrollMode="KeepLastItemInView"
+                        SelectionMode="None" />
+
+        <!-- Respuestas rápidas: FlexLayout con Wrap -->
+        <FlexLayout x:Name="Respuestas" Grid.Row="2" Wrap="Wrap" JustifyContent="End" />
+
+        <!-- Resumen final antes de enviar -->
+        <Border x:Name="TarjetaResumen" Grid.Row="3" Style="{StaticResource Tarjeta}" Padding="14" IsVisible="False">
+            <VerticalStackLayout Spacing="12">
+                <Border BackgroundColor="{StaticResource Fondo}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12" Padding="12,10">
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                        <Label Text="Lugar" Style="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblLugar" Grid.Column="1" HorizontalTextAlignment="End"
+                               FontFamily="{StaticResource FuenteTitulo}" FontSize="12" />
+                        <Label Grid.Row="1" Text="Daño" Style="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblDanio" Grid.Row="1" Grid.Column="1" HorizontalTextAlignment="End"
+                               FontFamily="{StaticResource FuenteTitulo}" FontSize="12" />
+                        <Label Grid.Row="2" Text="Foto" Style="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblFoto" Grid.Row="2" Grid.Column="1" HorizontalTextAlignment="End"
+                               FontFamily="{StaticResource FuenteTitulo}" FontSize="12" />
+                    </Grid>
+                </Border>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="Cambiar" Style="{StaticResource BotonSecundario}" Clicked="OnCambiarClicked" />
+                    <Button Grid.Column="1" Text="Sí, enviar" Style="{StaticResource BotonPrincipal}"
+                            Clicked="OnConfirmarClicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Barra para escribir -->
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <Border Style="{StaticResource BotonCircular}" WidthRequest="44" HeightRequest="44">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCamaraTapped" />
+                </Border.GestureRecognizers>
+                <Image Source="ic_camara.png" WidthRequest="20" HeightRequest="20" />
+            </Border>
+            <Border Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24" Padding="14,0">
+                <Entry x:Name="TxtMensaje" Placeholder="O escríbelo con tus palabras..."
+                       PlaceholderColor="{StaticResource TextoSuave}" TextColor="{StaticResource Tinta}"
+                       BackgroundColor="Transparent" FontSize="14" Completed="OnEntryCompleted" />
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource BotonCircular}" WidthRequest="44" HeightRequest="44"
+                    BackgroundColor="{StaticResource VerdeAzulado}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnEnviarTapped" />
+                </Border.GestureRecognizers>
+                <Image Source="ic_enviar.png" WidthRequest="20" HeightRequest="20" />
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

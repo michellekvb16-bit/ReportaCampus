@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 6 · scrGestion · Administrador -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ReportaCampus.Controls"
+             x:Class="ReportaCampus.Pages.GestionPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,20,20,100" Spacing="16">
+
+                <!-- Saludo del administrador (tocar el avatar vuelve a la vista de María) -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Administrador · Mantenimiento" Style="{StaticResource TextoSecundario}" />
+                        <Label Text="Hola, Carlos" Style="{StaticResource TituloPantalla}" />
+                    </VerticalStackLayout>
+                    <Grid Grid.Column="1" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" VerticalOptions="Center">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarTapped" />
+                        </Grid.GestureRecognizers>
+                        <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0"
+                            StrokeShape="Ellipse" BackgroundColor="{StaticResource Tinta}" VerticalOptions="Center">
+                        <Label Text="CP" FontFamily="{StaticResource FuenteTitulo}" FontSize="13" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- Contadores: Border + VerticalStackLayout + Label -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Border BackgroundColor="#FCE3DE" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblSinAsignar" Text="2" FontFamily="{StaticResource FuenteTitulo}"
+                                   FontSize="24" TextColor="#B2412C" />
+                            <Label Text="Sin asignar" FontFamily="{StaticResource FuenteTitulo}" FontSize="11" TextColor="#B2412C" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#FBEFC8" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblEnProceso" Text="3" FontFamily="{StaticResource FuenteTitulo}"
+                                   FontSize="24" TextColor="#8A6A0B" />
+                            <Label Text="En proceso" FontFamily="{StaticResource FuenteTitulo}" FontSize="11" TextColor="#8A6A0B" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" BackgroundColor="{StaticResource Menta}" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="12,10">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblResueltos" Text="8" FontFamily="{StaticResource FuenteTitulo}"
+                                   FontSize="24" TextColor="{StaticResource VerdeAzulado}" />
+                            <Label Text="Resueltos" FontFamily="{StaticResource FuenteTitulo}" FontSize="11"
+                                   TextColor="{StaticResource VerdeAzulado}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Label Text="Por asignar" FontFamily="{StaticResource FuenteTitulo}" FontSize="15" />
+
+                <!-- Una TarjetaAsignacion por reporte sin técnico (se crean desde el código) -->
+                <VerticalStackLayout x:Name="ListaPorAsignar" Spacing="10" />
+
+                <Label x:Name="LblVacio" Text="Todo está asignado. ¡Buen trabajo!"
+                       Style="{StaticResource TextoSecundario}" IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BarraFlotante Modo="admin" Activa="gestion" />
+    </Grid>
+</ContentPage>

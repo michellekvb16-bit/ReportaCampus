@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 4 · scrMisReportes -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ReportaCampus.Controls"
+             xmlns:models="clr-namespace:ReportaCampus.Models"
+             x:Class="ReportaCampus.Pages.MisReportesPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="20,20,20,0" RowSpacing="14">
+
+            <Label Text="Mis reportes" Style="{StaticResource TituloPantalla}" />
+
+            <!-- Selector Activos / Resueltos: Grid de 2 columnas + Button -->
+            <Border Grid.Row="1" BackgroundColor="#DDE6E3" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22" Padding="4">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <Button x:Name="BtnActivos" Text="Activos · 4" CornerRadius="18" HeightRequest="38"
+                            MinimumHeightRequest="0" FontSize="13" Clicked="OnActivosClicked" />
+                    <Button x:Name="BtnResueltos" Grid.Column="1" Text="Resueltos · 8" CornerRadius="18"
+                            HeightRequest="38" MinimumHeightRequest="0" FontSize="13" Clicked="OnResueltosClicked" />
+                </Grid>
+            </Border>
+
+            <!-- Lista agrupada por fecha -->
+            <CollectionView x:Name="ListaReportes" Grid.Row="2" IsGrouped="True" SelectionMode="None">
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate x:DataType="models:GrupoReportes">
+                        <Label Text="{Binding Nombre}" Style="{StaticResource EncabezadoGrupo}" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Reporte">
+                        <Grid Padding="0,5">
+                            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnReporteTapped" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <controls:AnilloProgreso WidthRequest="38" HeightRequest="38" VerticalOptions="Center"
+                                                             Progreso="{Binding Progreso}"
+                                                             ColorAnillo="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=anillo}" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Titulo}" Style="{StaticResource TituloTarjeta}" FontSize="14" />
+                                        <Label Text="{Binding Lugar}" Style="{StaticResource TextoSecundario}" />
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="2" Style="{StaticResource Chip}"
+                                            BackgroundColor="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=fondo}">
+                                        <Label Text="{Binding EstadoTexto}" Style="{StaticResource TextoChip}"
+                                               TextColor="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=texto}" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- Espacio para que la barra flotante no tape la última tarjeta -->
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="100" Color="Transparent" />
+                </CollectionView.Footer>
+            </CollectionView>
+        </Grid>
+
+        <controls:BarraFlotante Activa="reportes" />
+    </Grid>
+</ContentPage>

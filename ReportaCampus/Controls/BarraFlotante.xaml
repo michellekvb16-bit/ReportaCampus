@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Barra flotante oscura: Border dentro del Grid de cada página, VerticalOptions End -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReportaCampus.Controls.BarraFlotante"
+             VerticalOptions="End">
+    <Border BackgroundColor="{StaticResource Tinta}"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 30"
+            Padding="8"
+            Margin="20,0,20,16"
+            HeightRequest="60">
+        <Grid x:Name="Contenedor" ColumnDefinitions="*,*,*" />
+    </Border>
+</ContentView>

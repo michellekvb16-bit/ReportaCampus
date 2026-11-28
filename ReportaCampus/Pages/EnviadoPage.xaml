@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 3 · scrEnviado -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReportaCampus.Pages.EnviadoPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource VerdeAzulado}">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,40,24,28">
+        <VerticalStackLayout Spacing="18" VerticalOptions="Center">
+
+            <!-- Check dentro de dos círculos -->
+            <Border WidthRequest="120" HeightRequest="120" StrokeThickness="0" StrokeShape="Ellipse"
+                    BackgroundColor="#1F6B6F" HorizontalOptions="Center">
+                <Border WidthRequest="84" HeightRequest="84" StrokeThickness="0" StrokeShape="Ellipse"
+                        BackgroundColor="{StaticResource Menta}">
+                    <Image Source="ic_check.png" WidthRequest="38" HeightRequest="38" />
+                </Border>
+            </Border>
+
+            <Label Text="¡Reporte enviado!" FontFamily="{StaticResource FuenteTitulo}" FontSize="24"
+                   TextColor="White" HorizontalOptions="Center" />
+
+            <Border Style="{StaticResource Chip}" BackgroundColor="{StaticResource Coral}" HorizontalOptions="Center">
+                <Label x:Name="LblCodigo" Text="REP-0013" Style="{StaticResource TextoChip}" FontSize="12" />
+            </Border>
+
+            <Label Text="Mantenimiento ya lo recibió. Remi te avisará cuando un técnico lo tome y cuando quede arreglado."
+                   TextColor="#D5ECE6" HorizontalTextAlignment="Center" />
+
+            <!-- Resumen -->
+            <Border BackgroundColor="#1F6B6F" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16,12">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="10">
+                    <Label Text="Lugar" FontSize="12" TextColor="#B9D9D2" />
+                    <Label x:Name="LblLugar" Grid.Column="1" HorizontalTextAlignment="End" FontSize="12"
+                           TextColor="White" FontFamily="{StaticResource FuenteTitulo}" />
+                    <Label Grid.Row="1" Text="Daño" FontSize="12" TextColor="#B9D9D2" />
+                    <Label x:Name="LblDanio" Grid.Row="1" Grid.Column="1" HorizontalTextAlignment="End" FontSize="12"
+                           TextColor="White" FontFamily="{StaticResource FuenteTitulo}" />
+                    <Label Grid.Row="2" Text="Te avisamos por" FontSize="12" TextColor="#B9D9D2" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Notificación y correo" HorizontalTextAlignment="End"
+                           FontSize="12" TextColor="White" FontFamily="{StaticResource FuenteTitulo}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Dos salidas -->
+        <VerticalStackLayout Grid.Row="1" Spacing="14">
+            <Button Text="Ver mi reporte" BackgroundColor="White" TextColor="{StaticResource VerdeAzulado}"
+                    FontFamily="{StaticResource FuenteTitulo}" FontSize="15" CornerRadius="24" HeightRequest="50"
+                    Clicked="OnVerReporteClicked" />
+            <Label Text="Volver al inicio" TextColor="White" FontFamily="{StaticResource FuenteTitulo}"
+                   TextDecorations="Underline" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVolverInicioTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

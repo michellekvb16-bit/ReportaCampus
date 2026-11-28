@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Tarjeta de Gestión: un reporte por asignar con selector de técnico -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReportaCampus.Controls.TarjetaAsignacion">
+    <Border Style="{StaticResource Tarjeta}">
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="LblTitulo" Style="{StaticResource TituloTarjeta}" />
+                    <Label x:Name="LblLugar" Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+                <Border x:Name="ChipUrgencia" Grid.Column="1" Style="{StaticResource Chip}" VerticalOptions="Start">
+                    <Label x:Name="LblUrgencia" Style="{StaticResource TextoChip}" />
+                </Border>
+            </Grid>
+
+            <!-- Elegir técnico + Asignar -->
+            <Grid x:Name="FilaAsignar" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Label Text="Asignar a" Style="{StaticResource TextoSecundario}" VerticalOptions="Center" />
+                <HorizontalStackLayout x:Name="Avatares" Grid.Column="1" Spacing="6" VerticalOptions="Center" />
+                <Button x:Name="BtnAsignar" Grid.Column="2" Text="Asignar"
+                        FontFamily="{StaticResource FuenteTitulo}" FontSize="13"
+                        CornerRadius="18" HeightRequest="38" Padding="16,0"
+                        MinimumHeightRequest="0" Clicked="OnAsignarClicked" />
+            </Grid>
+
+            <!-- Confirmación después de asignar -->
+            <Border x:Name="Confirmacion" IsVisible="False" BackgroundColor="{StaticResource Menta}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,8">
+                <HorizontalStackLayout Spacing="8">
+                    <Image Source="ic_check.png" WidthRequest="16" HeightRequest="16" />
+                    <Label x:Name="LblConfirmacion" FontSize="12" TextColor="{StaticResource VerdeAzulado}"
+                           FontFamily="{StaticResource FuenteTitulo}" />
+                </HorizontalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

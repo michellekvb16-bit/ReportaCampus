@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 1 · scrInicio -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ReportaCampus.Controls"
+             xmlns:models="clr-namespace:ReportaCampus.Models"
+             x:Class="ReportaCampus.Pages.InicioPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <ContentPage.Resources>
+        <controls:EdificioDrawable x:Key="Edificios" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,20,20,100" Spacing="16">
+
+                <!-- Saludo + avatar (tocar el avatar abre la vista de administrador) -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="LblFecha" Text="Lunes, 9 de noviembre" Style="{StaticResource TextoSecundario}" />
+                        <Label x:Name="LblSaludo" Text="Buenos días, María" Style="{StaticResource TituloPantalla}" />
+                    </VerticalStackLayout>
+                    <Grid Grid.Column="1" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" VerticalOptions="Center">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarTapped" />
+                        </Grid.GestureRecognizers>
+                        <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0"
+                            StrokeShape="Ellipse" BackgroundColor="{StaticResource Menta}" VerticalOptions="Center">
+                        <Label Text="ML" FontFamily="{StaticResource FuenteTitulo}" FontSize="13"
+                               TextColor="{StaticResource VerdeAzulado}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- Tarjeta con la pregunta y la ilustración -->
+                <Border BackgroundColor="{StaticResource VerdeAzulado}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24" HeightRequest="190" Padding="20,18,20,0">
+                    <Grid>
+                        <Label Text="¿Todo bien en tu aula hoy?" FontFamily="{StaticResource FuenteTitulo}"
+                               FontSize="20" TextColor="White" WidthRequest="190"
+                               HorizontalOptions="Start" VerticalOptions="Start" />
+                        <GraphicsView Drawable="{StaticResource Edificios}" HeightRequest="110"
+                                      VerticalOptions="End" />
+                    </Grid>
+                </Border>
+
+                <!-- Acción principal: botón coral -->
+                <Border BackgroundColor="{StaticResource Coral}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22" Padding="18,0" HeightRequest="56">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAlgoDaniadoTapped" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Image Source="ic_alerta.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Algo está dañado" FontFamily="{StaticResource FuenteTitulo}"
+                               FontSize="15" VerticalOptions="Center" />
+                        <Image Grid.Column="2" Source="ic_flecha.png" WidthRequest="20" HeightRequest="20"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Lo último -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Lo último" FontFamily="{StaticResource FuenteTitulo}" FontSize="15" />
+                    <Label Grid.Column="1" Text="Ver todo" FontFamily="{StaticResource FuenteTitulo}" FontSize="13"
+                           TextColor="{StaticResource VerdeAzulado}" TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVerTodoTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <Border x:Name="TarjetaUltimo" Style="{StaticResource Tarjeta}" Padding="14"
+                        x:DataType="models:Reporte">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUltimoTapped" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <controls:AnilloProgreso WidthRequest="40" HeightRequest="40" VerticalOptions="Center"
+                                                 Progreso="{Binding Progreso}"
+                                                 ColorAnillo="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=anillo}" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Titulo}" Style="{StaticResource TituloTarjeta}" />
+                            <Label Text="{Binding Resumen}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="2" Style="{StaticResource Chip}"
+                                BackgroundColor="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=fondo}">
+                            <Label Text="{Binding EstadoTexto}" Style="{StaticResource TextoChip}"
+                                   TextColor="{Binding Estado, Converter={StaticResource EstadoColor}, ConverterParameter=texto}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Label x:Name="LblSinReportes" Text="No tienes reportes abiertos. ¡Todo en orden!"
+                       Style="{StaticResource TextoSecundario}" IsVisible="False" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BarraFlotante Activa="inicio" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Pantalla 5 · scrDetalle -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ReportaCampus.Controls"
+             x:Class="ReportaCampus.Pages.DetallePage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16,16,16,12" RowSpacing="12">
+
+        <!-- Volver + código -->
+        <HorizontalStackLayout Spacing="12">
+            <Border Style="{StaticResource BotonCircular}" WidthRequest="36" HeightRequest="36">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVolverTapped" />
+                </Border.GestureRecognizers>
+                <Image Source="ic_volver.png" WidthRequest="18" HeightRequest="18" />
+            </Border>
+            <Label x:Name="LblCodigo" Text="REP-0010" FontFamily="{StaticResource FuenteTitulo}"
+                   FontSize="14" TextColor="{StaticResource TextoSuave}" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- Tarjeta principal: anillo grande con el paso actual -->
+        <Border Grid.Row="1" Style="{StaticResource Tarjeta}">
+            <VerticalStackLayout Spacing="14">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <controls:AnilloProgreso x:Name="Anillo" WidthRequest="68" HeightRequest="68"
+                                             Grosor="6" Texto="3/4" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label x:Name="LblTitulo" Text="PC sin conexión a internet"
+                               FontFamily="{StaticResource FuenteTitulo}" FontSize="18" />
+                        <Label x:Name="LblLugar" Text="Lab. Redes · Puesto 07" Style="{StaticResource TextoSecundario}" />
+                        <Border x:Name="ChipEstado" Style="{StaticResource Chip}">
+                            <Label x:Name="LblEstado" Text="En proceso" Style="{StaticResource TextoChip}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Border BackgroundColor="{StaticResource Fondo}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12" Padding="12,8">
+                        <VerticalStackLayout>
+                            <Label Text="Técnico" Style="{StaticResource TextoSecundario}" FontSize="11" />
+                            <Label x:Name="LblTecnico" Text="Jorge Andrade" FontFamily="{StaticResource FuenteTitulo}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource Fondo}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12" Padding="12,8">
+                        <VerticalStackLayout>
+                            <Label Text="Urgencia" Style="{StaticResource TextoSecundario}" FontSize="11" />
+                            <Label x:Name="LblUrgencia" Text="Media" FontFamily="{StaticResource FuenteTitulo}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Hilo: cambios de estado + chat con el técnico -->
+        <CollectionView x:Name="ListaMensajes" Grid.Row="2"
+                        ItemTemplate="{StaticResource SelectorMensajes}"
+                        ItemsUpdatingScrollMode="KeepLastItemInView"
+                        SelectionMode="None" />
+
+        <!-- Escribir al técnico -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 24" Padding="14,0">
+                <Entry x:Name="TxtMensaje" Placeholder="Escribe al técnico..."
+                       PlaceholderColor="{StaticResource TextoSuave}" TextColor="{StaticResource Tinta}"
+                       BackgroundColor="Transparent" FontSize="14" Completed="OnEntryCompleted" />
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource BotonCircular}" WidthRequest="44" HeightRequest="44"
+                    BackgroundColor="{StaticResource VerdeAzulado}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnEnviarTapped" />
+                </Border.GestureRecognizers>
+                <Image Source="ic_enviar.png" WidthRequest="20" HeightRequest="20" />
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

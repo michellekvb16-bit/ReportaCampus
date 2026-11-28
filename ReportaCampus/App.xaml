@@ -1,0 +1,171 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ReportaCampus.Models"
+             xmlns:controls="clr-namespace:ReportaCampus.Controls"
+             xmlns:conv="clr-namespace:ReportaCampus.Converters"
+             x:Class="ReportaCampus.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ===== Sistema visual ReportaCampus ===== -->
+            <Color x:Key="VerdeAzulado">#0F5257</Color>
+            <Color x:Key="Coral">#F2765E</Color>
+            <Color x:Key="Tinta">#10282A</Color>
+            <Color x:Key="Menta">#D5ECE6</Color>
+            <Color x:Key="Fondo">#EEF3F1</Color>
+            <Color x:Key="Ambar">#C99A1A</Color>
+            <Color x:Key="TextoSuave">#5C6F70</Color>
+            <Color x:Key="GrisSuave">#E3E9E7</Color>
+
+            <!-- Fuentes: para usar Nunito, cambia estos dos valores (ver la guía) -->
+            <x:String x:Key="FuenteTitulo">OpenSansSemibold</x:String>
+            <x:String x:Key="FuenteTexto">OpenSansRegular</x:String>
+
+            <!-- Convierte un estado o urgencia en su color -->
+            <conv:EstadoAColorConverter x:Key="EstadoColor" />
+
+            <!-- ===== Texto ===== -->
+            <Style TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTexto}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+            </Style>
+            <Style x:Key="TituloPantalla" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+            </Style>
+            <Style x:Key="TituloTarjeta" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+            </Style>
+            <Style x:Key="TextoSecundario" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTexto}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+            </Style>
+            <Style x:Key="EncabezadoGrupo" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+                <Setter Property="Margin" Value="0,14,0,6" />
+            </Style>
+            <Style x:Key="TextoChip" TargetType="Label">
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="11" />
+            </Style>
+
+            <!-- ===== Tarjetas y chips ===== -->
+            <Style x:Key="Tarjeta" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+            <Style x:Key="Chip" TargetType="Border">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="10,4" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+            </Style>
+            <Style x:Key="BotonCircular" TargetType="Border">
+                <Setter Property="WidthRequest" Value="40" />
+                <Setter Property="HeightRequest" Value="40" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="Ellipse" />
+                <Setter Property="BackgroundColor" Value="White" />
+            </Style>
+
+            <!-- ===== Botones ===== -->
+            <Style x:Key="BotonPrincipal" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Coral}" />
+                <Setter Property="TextColor" Value="{StaticResource Tinta}" />
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="CornerRadius" Value="22" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+            <Style x:Key="BotonSecundario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource VerdeAzulado}" />
+                <Setter Property="BorderColor" Value="{StaticResource VerdeAzulado}" />
+                <Setter Property="BorderWidth" Value="2" />
+                <Setter Property="FontFamily" Value="{StaticResource FuenteTitulo}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="CornerRadius" Value="22" />
+                <Setter Property="HeightRequest" Value="44" />
+            </Style>
+
+            <!-- ===== Burbujas del chat (las usa MensajeTemplateSelector) ===== -->
+            <DataTemplate x:Key="MensajeBot" x:DataType="models:MensajeChat">
+                <Grid Padding="0,4">
+                    <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 4,18,18,18"
+                            Padding="14,10" HorizontalOptions="Start" MaximumWidthRequest="290">
+                        <Label Text="{Binding Texto}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="MensajeUsuario" x:DataType="models:MensajeChat">
+                <Grid Padding="0,4">
+                    <Border BackgroundColor="{StaticResource VerdeAzulado}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18,4,18,18" Padding="14,10"
+                            HorizontalOptions="End" MaximumWidthRequest="290">
+                        <Label Text="{Binding Texto}" TextColor="White" FontFamily="{StaticResource FuenteTitulo}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="MensajeSistema" x:DataType="models:MensajeChat">
+                <Grid Padding="0,4">
+                    <Border Style="{StaticResource Chip}" BackgroundColor="{StaticResource GrisSuave}"
+                            HorizontalOptions="Center">
+                        <Label Text="{Binding Texto}" Style="{StaticResource TextoChip}"
+                               TextColor="{StaticResource TextoSuave}" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="MensajeEstado" x:DataType="models:MensajeChat">
+                <Grid Padding="0,4">
+                    <Border Style="{StaticResource Chip}" BackgroundColor="#FBEFC8" HorizontalOptions="Center">
+                        <Label Text="{Binding Texto}" Style="{StaticResource TextoChip}" TextColor="#8A6A0B" />
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="MensajeTecnico" x:DataType="models:MensajeChat">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="0,4">
+                    <Border WidthRequest="28" HeightRequest="28" StrokeThickness="0" StrokeShape="Ellipse"
+                            BackgroundColor="{StaticResource Coral}" VerticalOptions="End">
+                        <Label Text="{Binding Iniciales}" FontSize="10" FontFamily="{StaticResource FuenteTitulo}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18,18,4,18" Padding="14,10"
+                            HorizontalOptions="Start" MaximumWidthRequest="260">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Autor}" FontSize="11" TextColor="#B2412C"
+                                   FontFamily="{StaticResource FuenteTitulo}" />
+                            <Label Text="{Binding Texto}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <controls:MensajeTemplateSelector x:Key="SelectorMensajes"
+                                              BotTemplate="{StaticResource MensajeBot}"
+                                              UsuarioTemplate="{StaticResource MensajeUsuario}"
+                                              SistemaTemplate="{StaticResource MensajeSistema}"
+                                              TecnicoTemplate="{StaticResource MensajeTecnico}"
+                                              EstadoTemplate="{StaticResource MensajeEstado}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
