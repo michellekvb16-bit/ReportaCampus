@@ -38,6 +38,47 @@ public partial class DetallePage : ContentPage, IQueryAttributable
         Anillo.ColorAnillo = Paleta.Estado(reporte.Estado, "anillo");
 
         ListaMensajes.ItemsSource = reporte.Mensajes;
+        FilaAcciones.IsVisible = reporte.EsMio;   // solo el dueño edita o elimina
+    }
+
+    // ---- UPDATE ----
+    private async void OnEditarClicked(object? sender, EventArgs e)
+    {
+        if (reporte is null) return;
+
+        string? titulo = await DisplayPromptAsync("Editar reporte", "Título del daño",
+            accept: "Siguiente", cancel: "Cancelar", initialValue: reporte.Titulo, maxLength: 60);
+        if (string.IsNullOrWhiteSpace(titulo)) return;
+
+        string? lugar = await DisplayPromptAsync("Editar reporte", "Lugar (edificio · aula)",
+            accept: "Siguiente", cancel: "Cancelar", initialValue: reporte.Lugar, maxLength: 60);
+        if (string.IsNullOrWhiteSpace(lugar)) return;
+
+        string urgenciaElegida = await DisplayActionSheet("Urgencia", "Cancelar", null, "Alta", "Media", "Baja");
+        var urgencia = urgenciaElegida switch
+        {
+            "Alta" => Urgencia.Alta,
+            "Media" => Urgencia.Media,
+            "Baja" => Urgencia.Baja,
+            _ => (Urgencia?)null
+        };
+        if (urgencia is null) return;
+
+        AppState.Actualizar(reporte, titulo, lugar, urgencia.Value);
+        Mostrar();
+    }
+
+    // ---- DELETE ----
+    private async void OnEliminarClicked(object? sender, EventArgs e)
+    {
+        if (reporte is null) return;
+
+        bool confirmar = await DisplayAlert("Eliminar reporte",
+            $"¿Seguro que quieres eliminar {reporte.Codigo}? No se puede deshacer.", "Eliminar", "Cancelar");
+        if (!confirmar) return;
+
+        AppState.Eliminar(reporte);
+        await Shell.Current.GoToAsync("..");
     }
 
     private async void OnEnviarTapped(object? sender, TappedEventArgs e) => await Enviar();

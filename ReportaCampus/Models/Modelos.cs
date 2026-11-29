@@ -40,9 +40,9 @@ public class Tecnico
 public class Reporte
 {
     public int Numero { get; init; }
-    public string Titulo { get; init; } = "";
+    public string Titulo { get; set; } = "";
     public string Danio { get; init; } = "";
-    public string Lugar { get; init; } = "";       // "Sistemas · Aula 204"
+    public string Lugar { get; set; } = "";       // "Sistemas · Aula 204"
     public string Grupo { get; set; } = "HOY";     // HOY, ESTA SEMANA, OCTUBRE...
     public string Hace { get; init; } = "ahora";   // "hace 5 min", "ayer"
     public bool EsMio { get; init; } = true;

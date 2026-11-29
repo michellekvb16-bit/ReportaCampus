@@ -44,6 +44,18 @@ public static class AppState
         return reporte;
     }
 
+    // ---- UPDATE: cambia título, lugar o urgencia de un reporte ----
+    public static void Actualizar(Reporte reporte, string titulo, string lugar, Urgencia urgencia)
+    {
+        reporte.Titulo = titulo.Trim();
+        reporte.Lugar = lugar.Trim();
+        reporte.Urgencia = urgencia;
+        reporte.Mensajes.Add(MensajeChat.Sistema($"Editaste el reporte · hoy, {DateTime.Now:HH:mm}"));
+    }
+
+    // ---- DELETE: elimina un reporte de la lista ----
+    public static bool Eliminar(Reporte reporte) => Reportes.Remove(reporte);
+
     private static string TituloDesde(string danio) => danio switch
     {
         "Proyector" => "Proyector no funciona",

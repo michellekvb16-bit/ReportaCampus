@@ -53,6 +53,15 @@
                         </VerticalStackLayout>
                     </Border>
                 </Grid>
+                <!-- CRUD: editar y eliminar el reporte -->
+                <Grid x:Name="FilaAcciones" ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="Editar" Style="{StaticResource BotonSecundario}" HeightRequest="40"
+                            MinimumHeightRequest="0" Clicked="OnEditarClicked" />
+                    <Button Grid.Column="1" Text="Eliminar" Style="{StaticResource BotonSecundario}"
+                            HeightRequest="40" MinimumHeightRequest="0"
+                            BorderColor="{StaticResource Coral}" TextColor="{StaticResource Coral}"
+                            Clicked="OnEliminarClicked" />
+                </Grid>
             </VerticalStackLayout>
         </Border>
 

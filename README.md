@@ -56,7 +56,20 @@ Inicio ──► Asistente Remi ──► Reporte enviado ──► Detalle
 
 La navegación usa `Shell`. Las pestañas principales son `inicio`, `asistente`, `reportes` y `gestion`. Las pantallas `enviado` y `detalle` se abren encima mediante `Shell.GoToAsync` (por ejemplo `detalle?numero=12`).
 
-## 5. Estados de un reporte
+## 5. CRUD de reportes
+
+La app permite crear, consultar, editar y eliminar reportes.
+
+| Operación | Dónde se hace | Cómo funciona |
+|---|---|---|
+| **Crear** (Create) | Asistente Remi | Remi pregunta edificio, aula y daño; al confirmar se llama a `AppState.CrearReporte` |
+| **Consultar** (Read) | Inicio, Mis reportes, Detalle y Gestión | Listas agrupadas y detalle de cada reporte con su hilo de mensajes |
+| **Editar** (Update) | Detalle → botón **Editar** | Cuadros de diálogo para cambiar título y lugar, y un selector de urgencia (Alta, Media, Baja). Usa `AppState.Actualizar` y deja un mensaje de sistema en el hilo |
+| **Eliminar** (Delete) | Detalle → botón **Eliminar** | Pide confirmación con `DisplayAlert` y llama a `AppState.Eliminar`; luego regresa a la pantalla anterior |
+
+Los botones Editar y Eliminar solo aparecen en los reportes propios del usuario (`EsMio`). Los datos se guardan en memoria, así que se reinician al cerrar la app.
+
+## 6. Estados de un reporte
 
 El avance de un reporte tiene **4 pasos**:
 
@@ -73,7 +86,7 @@ El avance de un reporte tiene **4 pasos**:
 
 La **urgencia** puede ser Alta, Media o Baja. Por ejemplo, un daño de proyector o computadora se crea con urgencia Alta.
 
-## 6. Componentes visuales de .NET MAUI
+## 7. Componentes visuales de .NET MAUI
 
 | Elemento del diseño | Control en .NET MAUI |
 |---|---|
@@ -91,7 +104,7 @@ La **urgencia** puede ser Alta, Media o Baja. Por ejemplo, un daño de proyector
 | Diálogos | `DisplayAlert` |
 | Iconos | Archivos `.svg` en `Resources/Images` |
 
-## 7. Sistema visual
+## 8. Sistema visual
 
 | Color | Valor | Uso |
 |---|---|---|
@@ -102,11 +115,11 @@ La **urgencia** puede ser Alta, Media o Baja. Por ejemplo, un daño de proyector
 | Fondo | `#EEF3F1` | Pantallas |
 | Ámbar | `#C99A1A` | Progreso |
 
-- Tipografía del diseño: **Nunito** (ExtraBold para títulos, Regular para texto). Las fuentes se configuran en `App.xaml` (`FuenteTexto` y `FuenteTitulo`).
+- Tipografía del diseño: **Nunito** (ExtraBold para títulos, Regular para texto). El proyecto actual usa **Open Sans** (`OpenSansSemibold` y `OpenSansRegular`, registradas en `MauiProgram.cs`). Para cambiarla, ajusta `FuenteTexto` y `FuenteTitulo` en `App.xaml`.
 - Los colores están definidos en `App.xaml` y en `Services/Paleta.cs` para usarlos desde C#.
 - La app siempre se muestra en **modo claro**, aunque el sistema esté en modo oscuro (`AppShell.xaml.cs`).
 
-## 8. Estructura del proyecto
+## 9. Estructura del proyecto
 
 ```
 ReportaCampus/
@@ -125,11 +138,11 @@ ReportaCampus/
     └── Resources/Images/             Iconos SVG
 ```
 
-## 9. Datos
+## 10. Datos
 
 La app **no usa servidor ni base de datos**. `Services/AppState.cs` carga datos de ejemplo: un usuario (María), tres técnicos (Jorge Andrade, Ana Vega y Luis Mena), reportes activos, un reporte de otra persona para el administrador y ocho reportes resueltos. Los reportes nuevos creados con Remi se guardan solo mientras la app está abierta.
 
-## 10. Requisitos y ejecución
+## 11. Requisitos y ejecución
 
 - Visual Studio 2022 o superior con la carga de trabajo **.NET Multi-platform App UI (MAUI)**
 - SDK de .NET compatible con el proyecto (ver `TargetFrameworks` en `ReportaCampus.csproj`: Android, iOS, Mac Catalyst y Windows)
@@ -141,7 +154,7 @@ Pasos:
 3. Elige el destino (emulador de Android o **Windows Machine**).
 4. Pulsa **Iniciar** (`F5`).
 
-## 11. Alcance actual
+## 12. Alcance actual
 
-- Incluidas: las 6 interfaces, navegación entre ellas, chat simulado con Remi y datos de ejemplo.
+- Incluidas: las 6 interfaces, navegación entre ellas, chat simulado con Remi, CRUD de reportes y datos de ejemplo.
 - No incluidas: inicio de sesión real, servidor, notificaciones y subida real de fotos.
